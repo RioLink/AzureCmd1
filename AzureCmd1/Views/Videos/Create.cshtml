@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Videos - Create";
+}
+@model IFormFile
+
+<form method="post" asp-action="Create" asp-controller="Videos" class="d-flex flex-column align-items-center gap-3" enctype="multipart/form-data">
+    <div class="form-group" style="width: 500px;">
+        <label for="video" class="form-label fw-bold">Video file</label>
+        <input name="video" type="file" placeholder="Download video file..." class="form-control"/>
+        <span class="text-danger">@Html.ValidationMessage("video")</span>
+    </div>
+
+    <input type="submit" value="Download" class="btn btn-success mx-auto" />
+</form>

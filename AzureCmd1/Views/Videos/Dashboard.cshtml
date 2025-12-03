@@ -1,0 +1,92 @@
+﻿@model AzureCmd1.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Videos - Dashboard";
+}
+
+<div class="content-box">
+
+    <h2 class="mb-4">Stats Overview</h2>
+
+    <div class="stats-flex">
+        <!-- LEFT SIDE -->
+        <div class="stats-left">
+            <dl>
+                <dt>Videos</dt>
+                <dd id="video-count">@Model?.VideoCount</dd>
+
+                <dt>Processed videos</dt>
+                <dd id="processed-video-count">@Model?.ProcessedVideoCount</dd>
+
+                <dt>Errors</dt>
+                <dd id="error-count">@Model?.ErrorCount</dd>
+
+                <dt>Users</dt>
+                <dd id="user-count">@Model?.UserCount</dd>
+            </dl>
+        </div>
+
+        <!-- RIGHT SIDE (CHART) -->
+        <div class="chart-wrapper">
+            <canvas id="statsChart"></canvas>
+        </div>
+    </div>
+</div>
+
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    let chart;
+
+    function renderChart(videos, processed, errors, users) {
+        const data = {
+            labels: ['Videos', 'Processed', 'Errors', 'Users'],
+            datasets: [{
+                data: [videos, processed, errors, users],
+                backgroundColor: [
+                    '#4e73df', // blue
+                    '#1cc88a', // green
+                    '#e74a3b', // red
+                    '#f6c23e'  // yellow
+                ],
+                hoverOffset: 10,
+                borderColor: '#fff',
+                borderWidth: 2
+            }]
+        };
+
+        const options = {
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { font: { size: 14 } }
+                }
+            }
+        };
+
+        if (chart) chart.destroy();
+        chart = new Chart(document.getElementById('statsChart'), {
+            type: 'doughnut',
+            data: data,
+            options: options
+        });
+    }
+
+    function loadDashboardStats() {
+        $.get('@Url.Action("GetStats", "Videos")', function (data) {
+
+            $('#video-count').text(data.videoCount);
+            $('#processed-video-count').text(data.processedVideoCount);
+            $('#error-count').text(data.errorCount);
+            $('#user-count').text(data.userCount);
+
+            renderChart(data.videoCount, data.processedVideoCount, data.errorCount, data.userCount);
+        });
+    }
+
+    loadDashboardStats();
+    setInterval(loadDashboardStats, 10000);
+</script>

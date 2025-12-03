@@ -1,0 +1,252 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/*.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}*/
+
+html {
+  position: relative;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/*Мої внесення*/
+html, body {
+    height: 100%;
+}
+
+.btn {
+    width: 200px;
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+.form-label::after {
+    content: ":";
+}
+/* ===== AUTH PAGES (Terminator style) ===== */
+
+.auth-bg {
+    background: url('/img/main.jpg') right center/cover no-repeat fixed;
+    min-height: 100vh;
+}
+
+.auth-container {
+    background: rgba(0,0,0,0.55);
+    padding: 40px;
+    width: 420px;
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+.auth-back {
+    margin-top: 15px;
+    width: 120px;
+}
+
+.btn-neo {
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn-neo:hover {
+     transform: scale(1.03);
+     box-shadow: 0 0 10px rgba(0,255,255,0.6);
+ }
+
+
+/* ===== MAIN LAYOUT AFTER LOGIN ===== */
+
+.main-bg {
+    background: radial-gradient(circle, #101010, #000);
+    min-height: 100vh;
+}
+.main-layout-bg {
+    min-height: 100vh;
+    background: linear-gradient(145deg, rgba(240,242,246,0.9), rgba(220,225,235,0.9));
+    backdrop-filter: blur(3px);
+}
+.hello-user {
+    font-size: 18px;
+    color: #0077cc;
+    text-shadow: 0 0 4px rgba(0, 119, 204, 0.3);
+    margin-right: 10px;
+    white-space: nowrap;
+}
+
+.logout-btn {
+    color: #ff4d4d !important;
+    font-weight: bold;
+}
+
+
+/* ===== Videos Grid ===== */
+#video-gallery {
+    margin-top: 20px;
+}
+
+.card {
+    border-radius: 10px !important;
+    overflow: hidden;
+    transition: 0.25s;
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+}
+
+.card:hover {
+     transform: scale(1.02);
+     box-shadow: 0 0 20px rgba(0,255,255,0.4);
+}
+
+.card-img {
+    height: 280px;
+    object-fit: cover;
+}
+
+/* Dashboard text */
+dl dt {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+dl dd {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+#video-gallery .card {
+    margin-bottom: 15px;
+}
+
+
+.dashboard-card,
+.content-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+/* ===== WATCH PAGE ===== */
+
+.video-watch-container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.video-watch-player {
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 10px;
+    object-fit: contain;
+    object-fit: contain;
+    background: #000;
+}
+
+.video-watch-wrapper {
+    max-width: 900px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.back-btn {
+    margin-bottom: 15px;
+    font-weight: bold;
+    width: 200px;
+}
+/* === HEADER GOLD STYLE === */
+.header-gold {
+    background: linear-gradient(to right, #1a1a1a, #2b2b2b);
+    border-bottom: 2px solid #d4af37;
+}
+
+.text-gold {
+    color: #d4af37 !important;
+}
+
+.nav-link:hover {
+    color: #ffd700 !important;
+    text-shadow: 0 0 6px rgba(255,215,0,0.6);
+}
+
+/* Social icons */
+.social-icons a {
+    font-size: 20px;
+    color: #d4af37;
+    transition: 0.25s;
+}
+
+.social-icons a:hover {
+     color: #ffd700;
+     transform: scale(1.2);
+}
+
+/* === FOOTER === */
+.footer-bg {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(6px);
+    border-top: 2px solid #ccc;
+}
+
+.footer-bg .text-gold {
+    color: #b8860b !important;
+}
+
+.dev-link {
+    color: #b8860b !important;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.dev-link:hover {
+    color: #ffd700 !important;
+    text-shadow: 0 0 6px rgba(255,215,0,0.6);
+    transform: scale(1.08);
+}
+.stats-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+}
+
+.stats-left {
+    flex: 1;
+}
+
+.chart-wrapper {
+    flex: 1;
+    height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+footer {
+    margin-top: auto;
+}

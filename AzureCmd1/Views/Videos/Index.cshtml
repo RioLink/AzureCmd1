@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Videos - Index";
+}
+
+<input id="video-search" class="form-control" placeholder="Search video..." />
+<br>
+<div id="video-gallery" class="d-grid gap-3" style="grid-template-columns: repeat(3, 1fr);"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    let allVideos = [];
+    let searchQuery = "";
+
+    function renderVideos(list) 
+    {
+        const gallery = $('#video-gallery');
+        gallery.empty();
+
+        list.forEach(video => {
+            let videoBlock = 
+            `
+            <div class="card">
+                <a href="/Videos/Watch?id=${video.id}"><img src = "${video.coverUrl}" class="card-img" style="cursor:pointer;" /></a>
+                <div class="card-body">
+                    <h5 class="card-title">${video.title}</h5>
+                    <p class="card-text">${video.author}</p>
+                    <p class="card-text">${video.duration}</p>
+                </div>
+            </div>
+            `;
+
+            gallery.append(videoBlock);
+        });
+    }
+
+    function loadVideos() 
+    {
+        $.get('@Url.Action("GetVideos", "Videos")', function(data) 
+        {
+            allVideos = data;
+
+            if (searchQuery === "") {
+                renderVideos(allVideos);
+                return;
+            }
+
+            const filtered = allVideos.filter(v =>
+                v.title.toLowerCase().includes(searchQuery)
+            );
+
+            renderVideos(filtered);
+        });
+    }
+
+    $('#video-search').on('input', function() 
+    {
+        searchQuery = $(this).val().toLowerCase();
+        const filtered = allVideos.filter(video => video.title.toLowerCase().includes(searchQuery));
+
+        renderVideos(filtered);
+    });
+
+    loadVideos();
+    setInterval(loadVideos, 10000);
+</script>

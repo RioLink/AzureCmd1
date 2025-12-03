@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Videos - Watch";
+    var videoUrl = ViewData["VideoUrl"] as string;
+}
+
+<div class="video-watch-wrapper">
+
+
+
+    <div class="video-watch-container">
+        <video controls class="video-watch-player">
+            <source src="@videoUrl" type="video/mp4">
+        </video>
+    </div>
+    <a asp-controller="Videos" asp-action="Index"
+       class="btn btn-secondary back-btn">
+        ← Back to videos
+    </a>
+</div>

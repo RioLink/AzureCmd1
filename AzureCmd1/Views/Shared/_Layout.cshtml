@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body class="main-layout-bg d-flex flex-column min-vh-100">
+
+    <!-- ================= HEADER ================= -->
+    <header class="shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark header-gold px-4 py-2">
+            <div class="container-fluid">
+
+                <a class="navbar-brand fw-bold text-gold" asp-controller="Videos" asp-action="Index">
+                    <i class="fa-solid fa-film"></i> Media
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMain">
+
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-gold" asp-controller="Videos" asp-action="Create">Download Video</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-gold" asp-controller="Videos" asp-action="Dashboard">Stats</a>
+                        </li>
+                    </ul>
+
+                    <!-- Social icons -->
+                    <div class="d-flex gap-3 me-4 social-icons">
+                        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me" target="_blank"><i class="fab fa-telegram"></i></a>
+                    </div>
+
+                    <!-- User + Logout -->
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="hello-user text-gold fw-bold">
+                                Hello, @User.Identity.Name!
+                            </span>
+
+                            <form method="post" asp-controller="Auth" asp-action="Logout" class="m-0">
+                                <button class="btn btn-outline-danger">Logout</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- ================= HEADER END ================= -->
+    <!-- ================= CONTENT ================= -->
+    <div class="container py-3 flex-grow-1">
+        @RenderBody()
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer-bg text-center text-dark py-4 mt-4">
+
+        <p class="fw-bold mb-1">Developed by:</p>
+
+        <div class="d-flex justify-content-center gap-3 mb-2 footer-devs">
+
+            <a href="https://github.com/Kolia2044" target="_blank" class="dev-link">
+                Kolia2044
+            </a>
+
+            <a href="https://github.com/GrechkoBorys" target="_blank" class="dev-link">
+                GrechkoBorys
+            </a>
+
+            <a href="https://github.com/RioLink" target="_blank" class="dev-link">
+                RioLink
+            </a>
+
+            <a href="https://github.com/Hrassh" target="_blank" class="dev-link">
+                Hrassh
+            </a>
+
+        </div>
+
+        <div class="mb-2">
+            <a class="text-decoration-none fw-bold text-gold"
+               href="https://github.com/Kolia2044/Practicass_Azure.git" target="_blank">
+                <i class="fa-brands fa-github"></i> GitHub Project
+            </a>
+        </div>
+
+        <div class="small">
+            Made with ❤️ for
+            <a href="https://cloud.itstep.org/" target="_blank" class="text-decoration-none text-primary fw-bold">
+                IT STEP Academy
+            </a>
+        </div>
+
+    </footer>
+    <!-- ================= FOOTER END ================= -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+﻿@{
+    Layout = "_AuthLayout";
+}
+@{
+    ViewData["Title"] = "Auth - Start";
+}
+
+<div class="d-flex flex-column justify-content-center align-items-center" style="height: 80vh;">
+    <div class="auth-container text-center">
+
+        <h2 class="text-light mb-4">Welcome</h2>
+
+        <a asp-controller="Auth" asp-action="Login" class="btn btn-primary btn-neo w-100 mb-3">Sign In</a>
+        <a asp-controller="Auth" asp-action="Register" class="btn btn-secondary btn-neo w-100">Sign Up</a>
+
+    </div>
+</div>

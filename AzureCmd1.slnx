@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AzureCmd1/AzureCmd1.csproj" />
+  <Project Path="VideoProcessor/VideoProcessor.csproj" Id="6d6bf8d8-b485-4868-8b75-de2d421524c4" />
+</Solution>
